@@ -1,8 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=27mm]{geometry}
+\usepackage[margin=25mm]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdfauthor={Siyuan Li},pdftitle={The symbol of a stationary determinantal process on the integers}}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Recovering the symbol of a stationary determinantal process on the integers}}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -13,20 +13,21 @@
 \newcommand{\PP}{\mathbf P}
 \newcommand{\ol}{\overline}
 \newcommand{\dd}{\mathrm d}
-\title{The symbol of a stationary determinantal process\\on the integers}
+\title{Recovering the symbol of a stationary\\determinantal process on the integers}
 \author{Siyuan Li}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-We answer Question~9.7 of Lyons and Steif in the affirmative.
-A stationary determinantal process on the integers determines its
-measurable symbol up to translation, reflection and null sets.
+The law of a stationary determinantal process on the integers
+determines its measurable symbol up to translation, reflection and
+null sets, answering Question~9.7 of Lyons and Steif.
 We prove the corresponding principal minor theorem for all Hermitian
 Toeplitz kernels whose coefficients tend to zero.
-On a connected component, a rank-one cut forces the coefficients at positive
-lags to form a geometric progression. In the absence of cuts, finitely
-many rank-one updates suffice to compare the phases of any two closed walks.
+After reindexing a connected component by the integers, a rank-one
+cut forces the positive-lag coefficients to form a geometric progression.
+Without a cut, finite sequences of rank-one updates show that all closed
+walk products are preserved together or conjugated together.
 \end{abstract}
 
 \section{The question and a matrix theorem}
@@ -55,7 +56,10 @@ Lyons and Steif asked this in \cite[Question~9.7]{LS}.
 Ghosh proved identification outside a possible meagre exceptional set
 in the $L^\infty$ topology and recovered the value distribution for every
 symbol \cite[Theorem~1.6 and Proposition~1.7]{G}.
-We allow arbitrary patterns of vanishing Fourier coefficients.
+The one- and two-point probabilities give $\widehat f(0)$ and
+$|\widehat f(n)|$ for every $n$. The problem is to recover the phases
+of the nonzero coefficients, even when the first several coefficients
+at positive lags vanish. We allow arbitrary patterns of zeros.
 
 \begin{theorem}\label{thm:matrix}
 Let $a,b:\Z\to\C$ tend to zero at infinity, with
@@ -79,6 +83,12 @@ the assertion. Conversely, multiplying the coefficients by $u^n$
 acts by diagonal unitary similarity on each finite matrix, and
 conjugating all coefficients transposes it. Both preserve determinants.
 \end{proof}
+
+A product of entries along a closed walk is unchanged by the factors
+$u^{y-x}$, since the steps sum to zero. Conversely, on a connected
+support graph, equality of all such products recovers the multiplier
+$u$ by comparing paths from $0$ to $1$. The difficulty is to decide
+whether to conjugate \emph{all} the products at once.
 
 Our method is related to Loewy's finite matrix theorem \cite{L} and
 the cut-transpose characterization of Chatterjee, Ghosh, Gurjar and
@@ -180,7 +190,10 @@ $K[X,Y]$ vanishes. We call $K$ connected if its nonzero off-diagonal
 entries form a connected graph. No boundedness assumption is used
 in this section.
 
-For $v\in V$ and $t\in\mathbb R$ use the update
+A finite restriction can have a cut even when the full kernel has
+none. We therefore modify the kernels before restricting them, using
+vertices outside the finite set if necessary. For $v\in V$ and
+$t\in\mathbb R$ use the update
 \begin{equation}\label{eq:update}
  K'_{xy}=K_{xy}-tK_{xv}K_{vy},\qquad 1-tK_{vv}\ne0 .
 \end{equation}
@@ -239,13 +252,15 @@ On $U=V\setminus\{i,k\}$ use the auxiliary matrix
 \[
  H_{xy}=K_{xy}-K_{xk}K_{iy}/D .
 \]
-Its directed graph of nonzero entries is strongly connected. Otherwise
+Thus $D H_{xy}$ is the minor on ordered rows $i,x$ and columns
+$k,y$. The directed graph of nonzero entries of $H$ is strongly
+connected. Otherwise
 the vertices reachable from some vertex form a nonempty proper subset
 $R$ of $U$ with $H[R,U\setminus R]=0$. This gives a cut with sides
 $\{i\}\cup R$ and $\{k\}\cup(U\setminus R)$, since the cross block
 has entries $K_{xk}K_{iy}/D$.
 
-Our target determinant is $D H_{jl}$. For $v\in U$, substitution of
+We need to make $H_{jl}$ nonzero. For $v\in U$, substitution of
 \eqref{eq:update} gives
 \[
  D'=D-tK_{iv}K_{vk},\qquad

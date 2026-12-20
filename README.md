@@ -1,4 +1,4 @@
-# The symbol of a stationary determinantal process on the integers
+# Recovering the symbol of a stationary determinantal process on the integers
 
 Siyuan Li
 
@@ -55,7 +55,7 @@ lake build Dpp
 lake env lean Audit.lean
 ~~~
 
-The supplied PDF was built with Tectonic. A local rebuild can differ in
+The supplied PDF was built with pdfLaTeX. A local rebuild can differ in
 typesetting and metadata. The [audit](lean/Audit.lean) prints the relevant
 definitions, theorem types and axiom dependencies.
 
