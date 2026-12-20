@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={The symbol of a stationary determinantal process on the integers}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\ol}{\overline}
+\newcommand{\dd}{\mathrm d}
+\title{The symbol of a stationary determinantal process\\on the integers}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question~9.7 of Lyons and Steif in the affirmative.
+A stationary determinantal process on the integers determines its
+measurable symbol up to translation, reflection and null sets.
+We prove the corresponding principal minor theorem for all Hermitian
+Toeplitz kernels whose coefficients tend to zero.
+On a connected component, a rank-one cut forces the coefficients at positive
+lags to form a geometric progression. In the absence of cuts, finitely
+many rank-one updates suffice to compare the phases of any two closed walks.
+\end{abstract}
+
+\section{The question and a matrix theorem}
+
+Equip $\T=\mathbb R/\Z$ with Lebesgue probability measure.
+For a measurable function $f:\T\to[0,1]$ write
+\[
+ \widehat f(n)=\int_\T f(t)e^{-2\pi i nt}\,\dd t .
+\]
+The law $\PP^f$ on $\{0,1\}^{\Z}$ is specified by
+\[
+ \PP^f\{\eta(x)=1\text{ for every }x\in F\}
+  =\det[\widehat f(y-x)]_{x,y\in F}
+  \qquad (F\subset\Z\text{ finite}).
+\]
+These probabilities determine every cylinder probability by
+inclusion--exclusion.
+
+\begin{theorem}\label{thm:law}
+For measurable $f,g:\T\to[0,1]$, one has $\PP^f=\PP^g$ if and only if
+there exist $s\in\T$ and $\varepsilon\in\{1,-1\}$ such that
+$g(t)=f(s+\varepsilon t)$ for almost every $t$.
+\end{theorem}
+
+Lyons and Steif asked this in \cite[Question~9.7]{LS}.
+Ghosh proved identification outside a possible meagre exceptional set
+in the $L^\infty$ topology and recovered the value distribution for every
+symbol \cite[Theorem~1.6 and Proposition~1.7]{G}.
+We allow arbitrary patterns of vanishing Fourier coefficients.
+
+\begin{theorem}\label{thm:matrix}
+Let $a,b:\Z\to\C$ tend to zero at infinity, with
+$a_{-n}=\ol{a_n}$ and $b_{-n}=\ol{b_n}$ for all $n$.
+Suppose $A_{xy}=a_{y-x}$ and $B_{xy}=b_{y-x}$ have the same principal
+minors on all finite subsets of $\Z$. There is a complex number $u$ of
+modulus one such that
+\[
+ b_n=u^n a_n\quad\text{for all }n\in\Z,\qquad\text{or}\qquad
+ b_n=u^n\ol{a_n}\quad\text{for all }n\in\Z .
+\]
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:law}]
+The Fourier coefficients are Hermitian and tend to zero by the
+Riemann--Lebesgue lemma. Write $u=e^{2\pi i v}$ in
+Theorem~\ref{thm:matrix}. The two displayed sequences, with
+$a_n=\widehat f(n)$, are the Fourier coefficients of
+$f(v+t)$ and $f(-v-t)$ respectively. Uniqueness in $L^2(\T)$ proves
+the assertion. Conversely, multiplying the coefficients by $u^n$
+acts by diagonal unitary similarity on each finite matrix, and
+conjugating all coefficients transposes it. Both preserve determinants.
+\end{proof}
+
+Our method is related to Loewy's finite matrix theorem \cite{L} and
+the cut-transpose characterization of Chatterjee, Ghosh, Gurjar and
+Raj \cite[Theorem~1.1]{CGGR}. For arbitrary index sets, Mantelos
+\cite[Theorem~1.1]{M} gives a reconstruction result under a condition
+on disjoint two-by-two minors of both kernels. Such minors can vanish
+even for elementary Toeplitz kernels. We give a direct argument that
+uses a global cut condition on just one kernel, then classify the
+remaining case using the order on $\Z$.
+
+\section{A finite phase comparison}
+
+Throughout this section and the next, $K,L$ are Hermitian kernels on a set $V$.
+Let $K[F]$ denote the principal
+matrix of $K$ on $F$. Say $K$ and $L$ agree in minors if their principal
+determinants agree on every finite set. The minors of orders one and
+two give
+\begin{equation}\label{eq:mod}
+ K_{ii}=L_{ii},\qquad |K_{ij}|=|L_{ij}|.
+\end{equation}
+For a closed walk $W=(i_0,\ldots,i_m=i_0)$ put
+$K[W]=\prod_{r=0}^{m-1}K_{i_r i_{r+1}}$. We allow repeated vertices.
+On three distinct vertices $i,j,k$, the determinant expansion gives
+\begin{equation}\label{eq:tri}
+ \operatorname{Re}(K_{ij}K_{jk}K_{ki})
+ =\operatorname{Re}(L_{ij}L_{jk}L_{ki}).
+\end{equation}
+In view of \eqref{eq:mod}, each triangle product is preserved or
+conjugated. A nonreal product determines which alternative holds,
+independently of the orientation chosen for the triangle.
+
+\begin{lemma}\label{lem:finite}
+Suppose $K,L$ agree in minors on a finite set $F$. Assume that $K$ has
+no zero off the diagonal and that
+\begin{equation}\label{eq:generic}
+ K_{ik}K_{jl}-K_{il}K_{jk}\ne0
+ \qquad(i,j,k,l\in F\text{ pairwise distinct}).
+\end{equation}
+Then the products on all closed walks in $F$ are preserved together
+or conjugated together.
+\end{lemma}
+
+\begin{proof}
+We may assume $F$ nonempty. Fix a vertex $p$ and, for distinct $i,j$
+different from $p$, put
+\[
+ z_{ij}=\frac{K_{ij}}{K_{ip}K_{pj}},\qquad
+ w_{ij}=\frac{L_{ij}}{L_{ip}L_{pj}}.
+\]
+Then $z_{ji}=\ol{z_{ij}}$, and $w_{ij}$ is $z_{ij}$ or $\ol{z_{ij}}$
+according to the triangle $pij$, since its product is $z_{ij}$
+times $|K_{ip}K_{jp}|^2$.
+
+We first rule out two nonreal triangle products with different
+alternatives on triangles sharing an edge. Take $p$ to be one end
+of that edge. Among the three pairs on the other vertices $i,j,k$,
+assign either alternative to any real entry. Both alternatives occur.
+Conjugating $L$ throughout if necessary, and relabelling, we may assume
+that of
+\[
+ x=z_{ij},\qquad y=z_{jk},\qquad z=z_{ki}
+\]
+only $x$ is conjugated, that $x$ is nonreal, and that at least one
+of $y,z$ is nonreal. Applying \eqref{eq:tri} to $ijk$ gives
+$\operatorname{Re}(xyz)=\operatorname{Re}(\ol x yz)$, so $yz$ is real.
+
+The determinant on $p,i,j,k$ also gives
+\[
+ \operatorname{Re}(xy+yz+zx)
+ =\operatorname{Re}(\ol x y+yz+z\ol x).
+\]
+Indeed, all terms other than four-cycles agree after grouping opposite
+orientations by \eqref{eq:mod} and \eqref{eq:tri}. The three remaining
+pairs contribute $-2|K_{ip}K_{jp}K_{kp}|^2$ times the real part
+displayed on the left, and likewise for $L$.
+It follows that $y+z$ is real. As $y,z$ are roots of a real quadratic
+and one is nonreal, $y=\ol z$. Thus $z_{jk}=z_{ik}$, contradicting
+\eqref{eq:generic} on rows $i,j$ and columns $p,k$.
+
+Now hold $p$ fixed. If nonreal $z_{ij}$ and $z_{kl}$ have opposite
+alternatives, the two pairs must be disjoint. Each of the four entries
+between $\{i,j\}$ and $\{k,l\}$ must be real by the result just proved.
+Consequently the products on $ijk$ and $ikl$ are nonreal and have
+opposite alternatives, since they are
+$z_{ij}z_{jk}z_{ki}$ and $z_{ik}z_{kl}z_{li}$ up to positive
+factors common to both kernels. This contradicts the shared edge $ik$.
+
+After possibly conjugating $L$, we have $w_{ij}=z_{ij}$ for every pair.
+With $d_p=1$ and $d_i=L_{pi}/K_{pi}$ this gives
+$L_{ij}=\ol{d_i}K_{ij}d_j$ everywhere by \eqref{eq:mod}.
+The factors telescope.
+\end{proof}
+
+\section{Removing local degeneracies}
+
+For a Hermitian kernel $K$ on $V$, call $X\sqcup Y=V$ a \emph{cut}
+if both parts have at least two vertices and every two-by-two minor of
+$K[X,Y]$ vanishes. We call $K$ connected if its nonzero off-diagonal
+entries form a connected graph. No boundedness assumption is used
+in this section.
+
+For $v\in V$ and $t\in\mathbb R$ use the update
+\begin{equation}\label{eq:update}
+ K'_{xy}=K_{xy}-tK_{xv}K_{vy},\qquad 1-tK_{vv}\ne0 .
+\end{equation}
+This preserves Hermitian symmetry. For a finite set $F$,
+\begin{equation}\label{eq:det}
+ \det K'[F]=(1-tK_{vv})\det K[F]+
+ \begin{cases}
+ t\det K[F\cup\{v\}],&v\notin F,\\
+ 0,&v\in F .
+ \end{cases}
+\end{equation}
+For $v\in F$, subtracting multiples of column $v$ from the other
+columns and then scaling that column proves the formula.
+For $v\notin F$, expand
+\[
+ \det\begin{pmatrix}K[F]&K[F,\{v\}]\\
+ tK[\{v\},F]&1\end{pmatrix}
+\]
+first by eliminating the last column above the bottom entry, then
+by linearity in the last row. Thus paired updates with the same
+$v,t$ preserve agreement in minors.
+
+For any partition $V=X\sqcup Y$ with $v\in X$, the update on the
+cross block subtracts $tK_{xv}$ times row $v$ from row $x$ for all
+$x\in X$. These operations together are invertible since row $v$
+is scaled by $1-tK_{vv}$. The corresponding column statement holds
+if $v\in Y$. Thus the cross block is zero, or has rank at most one,
+exactly when the updated block has the respective property, even
+for infinite sets. In particular connectivity and the absence of
+cuts are preserved.
+
+\begin{lemma}\label{lem:regularize}
+Suppose $K$ is connected and has no cut, and $L$ agrees with $K$ in
+minors. Fix a finite $F\subset V$ and finitely many polynomials in
+entries of $K,L$ and their conjugates whose values are nonzero.
+There is a finite sequence of paired updates after which all these
+values are still nonzero and the updated $K$ on $F$ satisfies both
+nonvanishing hypotheses of Lemma~\ref{lem:finite}.
+\end{lemma}
+
+\begin{proof}
+At each step we can preserve finitely many strict nonvanishings
+by taking $t$ sufficiently small. Each newly secured entry or minor
+can therefore be retained in subsequent steps.
+
+First make a given off-diagonal entry nonzero. Take a simple path
+between its endpoints in the support graph. For three consecutive
+vertices $x,v,y$ the update replaces $K_{xy}$ by
+$K_{xy}-tK_{xv}K_{vy}$, which is nonzero for all but at most one $t$.
+Keep the remaining edges nonzero and shorten the path by one.
+Repeating achieves the claim, and we do this for every pair in $F$.
+
+To handle rows $i,j$ and columns $k,l$ in \eqref{eq:generic}, retain
+$D=K_{ik}\ne0$ as a nonvanishing constraint, allowing its value to vary.
+On $U=V\setminus\{i,k\}$ use the auxiliary matrix
+\[
+ H_{xy}=K_{xy}-K_{xk}K_{iy}/D .
+\]
+Its directed graph of nonzero entries is strongly connected. Otherwise
+the vertices reachable from some vertex form a nonempty proper subset
+$R$ of $U$ with $H[R,U\setminus R]=0$. This gives a cut with sides
+$\{i\}\cup R$ and $\{k\}\cup(U\setminus R)$, since the cross block
+has entries $K_{xk}K_{iy}/D$.
+
+Our target determinant is $D H_{jl}$. For $v\in U$, substitution of
+\eqref{eq:update} gives
+\[
+ D'=D-tK_{iv}K_{vk},\qquad
+ H'_{xy}=H_{xy}-\frac{tD}{D'}H_{xv}H_{vy}.
+\]
+Take a simple directed path from $j$ to $l$ in $U$. As before, we can
+shorten this path one step at a time. The coefficient $tD/D'$ is
+nonconstant near zero, and the remaining path entries stay nonzero by
+continuity. After finitely many updates the required minor is nonzero.
+There are only finitely many minors to treat.
+\end{proof}
+
+\begin{proposition}\label{prop:uncut}
+Let $K,L$ be Hermitian kernels that agree in minors. If $K$ is
+connected and has no cut, then either $L[W]=K[W]$ for every closed
+walk $W$, or $L[W]=\ol{K[W]}$ for every such walk.
+\end{proposition}
+\begin{proof}
+Otherwise there are two finite closed walks $W_1,W_2$ with
+\[
+ L[W_1]-K[W_1]\ne0,\qquad L[W_2]-\ol{K[W_2]}\ne0 .
+\]
+Apply Lemma~\ref{lem:regularize} to the union of their vertices,
+preserving precisely these two inequalities. Lemma~\ref{lem:finite}
+on that finite set now contradicts one of them.
+\end{proof}
+
+\section{Cuts on the integer line}
+
+\begin{lemma}\label{lem:cut}
+Let $K_{xy}=a_{y-x}$ be a connected Hermitian kernel on $\Z$ with
+$a_n\to0$ as $|n|\to\infty$. If $K$ has a cut, its two parts are
+half-lines, $a_1\ne0$, and there is a $q\in\C$ with $|q|<1$ such that
+\[
+ a_n=a_1q^{n-1}\qquad(n\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Colour the two parts of a cut red and blue. For any fixed nonzero
+step $s$ with $a_s\ne0$, two red-to-blue steps
+$x\to x+s$ and $x+d\to x+d+s$, with $d>0$, give
+\begin{equation}\label{eq:cross}
+ a_s^2=a_{s+d}a_{s-d}.
+\end{equation}
+There are only finitely many such steps since the right side tends
+to zero as $d\to\infty$. The same holds for blue-to-red steps.
+Take a finite path in the support graph from $0$ to $1$.
+Only finitely many translates of this path can change colour.
+Hence each tail of $\Z$ is eventually monochromatic.
+
+Choose the largest positive $h$ at which
+$M=\max_{n\ge1}|a_n|$ is attained. This exists and $M>0$ by decay
+and connectivity. For $s=h$, \eqref{eq:cross} is impossible since
+$|a_{h+d}|<M$ and $|a_{h-d}|\le M$ (the case $d=h$ would give a
+vertex of both colours). Thus at most one red-to-blue step of
+length $h$ exists.
+
+If the two tails have the same colour, the finite part has extreme
+points $r<s$. Rows $r,s$ and columns $r-h,s+h$ of the cross block
+give a determinant $M^2-|a_{s-r+h}|^2>0$, a contradiction.
+So we may take the left tail red and the right tail blue. Every
+residue class modulo $h$ contains a red-to-blue step of length $h$.
+Thus $h=1$, and the unique red-to-blue step leaves no possibility
+of a blue-to-red step. The cut is a pair of half-lines.
+
+Moving the boundary to $0,1$, we use rows $-1,0$ and columns $1,n$
+for $n\ge2$. Vanishing of their minor gives $a_{n+1}a_1=a_2a_n$.
+This proves the formula with $q=a_2/a_1$, and decay gives $|q|<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:matrix}]
+By \eqref{eq:mod}, $a_0=b_0$ and $|a_n|=|b_n|$ for all $n$.
+If all nonzero lags vanish we are done. Otherwise the subgroup
+generated by the nonzero lags in the common support is $d\Z$ for a
+positive integer $d$. Restrict the matrices to $d\Z$ and reindex by
+$\Z$, replacing $a_n,b_n$ by $a_{dn},b_{dn}$. The new support graph
+is connected. A unit multiplier for the new sequences lifts to any of
+its $d$th roots for the original sequences, since all remaining lags
+vanish. We may therefore assume connectivity.
+
+Suppose first that at least one of $A,B$ has no cut. Applying
+Proposition~\ref{prop:uncut} with that kernel first, and conjugating
+$a$ if necessary, we have equality of all closed walk products.
+For $a_s\ne0$ put $r_s=b_s/a_s$. These numbers have modulus one and
+$r_{-s}=r_s^{-1}$. Every finite sequence of supported steps with sum
+zero is a closed walk starting at $0$, so its $r_s$ multiply to one.
+Consequently for each integer $n$, the product along any path from
+$0$ to $n$ is independent of the path, by reversing a second path.
+This defines a character of $\Z$, since one can concatenate paths
+after translation. It has the form $n\mapsto u^n$ and agrees with
+$r_s$ on the support, as required.
+
+Finally, if both kernels have cuts, Lemma~\ref{lem:cut} applies to
+each. Multiply the two sequences independently by unit characters
+to obtain $a_1=b_1=c>0$. This preserves their geometric form on
+positive lags and all principal minors. The triangle on $0,1,2$
+has product $c^2\ol{a_2}$ for the first kernel and $c^2\ol{b_2}$
+for the second. Hence $b_2=a_2$ or $b_2=\ol{a_2}$.
+The first two entries determine the entire geometric progression,
+including when its ratio is zero. Hermitian symmetry determines
+the negative lags. Undoing the characters proves the result.
+\end{proof}
+
+\section*{Verification}
+The Lean~4 proof of Theorem~\ref{thm:matrix} is
+\texttt{Dpp.toeplitz\_identification}.
+For real functions that are measurable and take values in $[0,1]$
+up to null sets, \texttt{Dpp.symbol\_identification} gives the equivalence
+in terms of all principal minors on distinct integer sites.
+The statement \texttt{Dpp.process\_identification} compares two given
+probability measures on binary configurations satisfying the displayed
+inclusion formulas of Section~1. It proves Theorem~\ref{thm:law}
+in that setting. Existence of the determinantal measures is taken
+as given.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs, wrote the
+manuscript and the Lean code, and conducted the internal reviews.
+There has been no independent human verification.
+
+\small
+\begin{thebibliography}{5}
+\raggedright
+\bibitem{CGGR}
+A.~Chatterjee, S.~Ghosh, R.~Gurjar and R.~Raj,
+\emph{Characterizing and testing principal minor equivalence of matrices},
+\href{https://arxiv.org/abs/2410.01961v1}{arXiv:2410.01961v1}.
+
+\bibitem{G}
+S.~Ghosh,
+\emph{Determinantal processes and completeness of random exponentials:
+the critical case},
+\href{https://arxiv.org/abs/1211.2435v3}{arXiv:1211.2435v3}.
+
+\bibitem{L}
+R.~Loewy,
+\emph{Principal minors and diagonal similarity of matrices},
+Linear Algebra Appl. \textbf{78} (1986), 23--64.
+
+\bibitem{LS}
+R.~Lyons and J.~E.~Steif,
+\emph{Stationary determinantal processes: phase multiplicity,
+Bernoullicity, entropy, and domination},
+Duke Math. J. \textbf{120} (2003), 515--575.
+\href{https://rdlyons.pages.iu.edu/pdf/dyn.pdf}{Authors' version of 1 June 2025},
+Question~9.7, p.~54.
+
+\bibitem{M}
+H.~Sapranidis Mantelos,
+\emph{A structural characterization of determinantally equivalent functions},
+\href{https://arxiv.org/abs/2604.03934v2}{arXiv:2604.03934v2}.
+\end{thebibliography}
+\end{document}
